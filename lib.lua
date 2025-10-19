@@ -3392,6 +3392,16 @@ function library:Load(options)
                     return library.createkeybind(default, holder, blacklist, flag, mode == "toggle" and newcallback or callback, -2)
                 end
 
+                function toggletypes:Hide()
+                    if not holder.Visible then
+                        section.Size = UDim2.new(1, 0, 0, sectioncontent.AbsoluteContentSize + 28)
+                    else
+                        section.Size = UDim2.new(1, 0, 0, sectioncontent.AbsoluteContentSize - 28)
+                    end
+                    
+                    holder.Visible = not holder.Visible
+                end
+
                 function toggletypes:Slider(options)
                     utility.table(options)
 
