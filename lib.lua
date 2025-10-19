@@ -3392,7 +3392,9 @@ function library:Load(options)
                     return library.createkeybind(default, holder, blacklist, flag, mode == "toggle" and newcallback or callback, -2)
                 end
 
-                function toggletypes:Hide()
+                function toggletypes:Hide(options)
+                    utility.table(options)
+                
                     if not holder.Visible then
                         section.Size = UDim2.new(1, 0, 0, sectioncontent.AbsoluteContentSize + 28)
                     else
